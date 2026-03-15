@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Card Fraud Detection</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="background-animation"></div>
+
+<div class="container">
+    <h1 class="title">💳 Credit Card Fraud Detection</h1>
+
+    <div class="card">
+
+        <form action="/predict" method="POST" class="input-form">
+
+    <div class="input-grid">
+        {% for col in sample_columns %}
+        <div class="input-group">
+            <label>{{ col }}</label>
+            <input type="number" step="any" name="{{ col }}" required>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button type="submit" class="btn">
+        Check Transaction
+    </button>
+
+</form>
+
+        {% if prediction_text %}
+        <div class="result 
+            {% if 'Fraud' in prediction_text %}
+                fraud
+            {% else %}
+                genuine
+            {% endif %}
+        ">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+        {% if sample_values is defined %}
+        <div class="table-container">
+            <h3>Transaction Features</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for value in sample_values %}
+                    <tr>
+                        <td>Feature {{ loop.index }}</td>
+                        <td>{{ value }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
